@@ -64,10 +64,5 @@ export async function drawCover() {
 
   if (toran) { g.drawImage(toran, 30, 22, W - 60, (W - 60) * 460 / 1800); }
 
-  // gatefold seam
-  g.strokeStyle = 'rgba(20,0,4,.55)'; g.lineWidth = 2;
-  g.beginPath(); g.moveTo(W / 2, 30); g.lineTo(W / 2, H - 30); g.stroke();
-  g.strokeStyle = 'rgba(255,220,160,.18)'; g.lineWidth = 1;
-  g.beginPath(); g.moveTo(W / 2 + 2, 30); g.lineTo(W / 2 + 2, H - 30); g.stroke();
   return c;
 }

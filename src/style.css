@@ -57,8 +57,8 @@ h2{font:400 2.5em/1.1 var(--disp);color:#8a1c1c;text-shadow:0 1px 0 #fff6,0 3px 
 .flap.l{left:0;transform-origin:0 50%}.flap.r{right:0;transform-origin:100% 50%}
 .flap .face,.flap .back{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .flap .face{background-size:200% 100%;background-repeat:no-repeat}
-.flap.l .face{background-position:0 0;border-radius:6px 0 0 6px;box-shadow:inset -6px 0 12px -8px rgba(0,0,0,.6)}
-.flap.r .face{background-position:100% 0;border-radius:0 6px 6px 0;box-shadow:inset 6px 0 12px -8px rgba(0,0,0,.6)}
+.flap.l .face{background-position:0 0;border-radius:6px 0 0 6px}
+.flap.r .face{background-position:100% 0;border-radius:0 6px 6px 0}
 .flap .back{transform:rotateY(180deg);background:#5d0d18 radial-gradient(circle at 50% 50%,#7a1622,#3d0610)}
 
 .open{position:absolute;left:50%;bottom:4.4%;transform:translateX(-50%);z-index:6;cursor:pointer;opacity:0;
