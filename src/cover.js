@@ -10,7 +10,7 @@ export async function drawCover() {
     document.fonts.load('80px "Rozha One"', 'भूमिपूजन'),
     document.fonts.load('30px "Tiro Devanagari Marathi"', 'सस्नेह निमंत्रण'),
   ]).catch(() => {});
-  const [corner, kalash, divider] = await Promise.all(['/assets/corner.webp', '/assets/kalash.webp', '/assets/divider.webp'].map(img));
+  const [corner, kalash, divider, toran] = await Promise.all(['/assets/corner.webp', '/assets/kalash.webp', '/assets/divider.webp', '/assets/toran.webp'].map(img));
 
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   const g = c.getContext('2d');
@@ -39,28 +39,30 @@ export async function drawCover() {
   g.textAlign = 'center'; g.textBaseline = 'middle';
   g.fillStyle = '#f6d58e';
   g.font = '30px "Tiro Devanagari Marathi"';
-  g.fillText('॥ श्री गणेशाय नमः ॥', W / 2, 168);
+  g.fillText('॥ श्री गणेशाय नमः ॥', W / 2, 250);
 
   // kalash in a halo
-  const halo = g.createRadialGradient(W / 2, 440, 10, W / 2, 440, 260);
+  const halo = g.createRadialGradient(W / 2, 470, 10, W / 2, 470, 260);
   halo.addColorStop(0, 'rgba(255,215,130,0.55)'); halo.addColorStop(1, 'rgba(255,215,130,0)');
-  g.fillStyle = halo; g.fillRect(0, 160, W, 560);
-  if (kalash) g.drawImage(kalash, W / 2 - 175, 250, 350, 350);
+  g.fillStyle = halo; g.fillRect(0, 200, W, 560);
+  if (kalash) g.drawImage(kalash, W / 2 - 135, 290, 270, 371);
 
   g.fillStyle = gold;
   g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 12; g.shadowOffsetY = 4;
-  g.font = '128px "Rozha One"';
-  g.fillText('भूमिपूजन', W / 2, 716);
-  g.font = '58px "Rozha One"';
-  g.fillText('सोहळा', W / 2, 818);
+  g.font = '118px "Rozha One"';
+  g.fillText('भूमिपूजन', W / 2, 740);
+  g.font = '54px "Rozha One"';
+  g.fillText('सोहळा', W / 2, 832);
   g.shadowColor = 'transparent';
-  if (divider) g.drawImage(divider, W / 2 - 230, 870, 460, 77);
+  if (divider) g.drawImage(divider, W / 2 - 200, 870, 400, 67);
   g.fillStyle = '#f6dca4';
   g.font = '40px "Tiro Devanagari Marathi"';
-  g.fillText('सस्नेह निमंत्रण', W / 2, 990);
+  g.fillText('सस्नेह निमंत्रण', W / 2, 975);
   g.font = '26px "Tiro Devanagari Marathi"';
   g.fillStyle = 'rgba(246,220,164,.8)';
-  g.fillText('केअरिंग हँड्स परिवार', W / 2, 1050);
+  g.fillText('केअरिंग हँड्स परिवार', W / 2, 1025);
+
+  if (toran) { g.drawImage(toran, 30, 22, W - 60, (W - 60) * 460 / 1800); }
 
   // gatefold seam
   g.strokeStyle = 'rgba(20,0,4,.55)'; g.lineWidth = 2;

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>भूमिपूजन सोहळा · केअरिंग हँड्स</title>
   <meta name="description" content="केअरिंग हँड्स परिवारातर्फे २०० मुलींसाठी शाळा व वसतिगृह इमारतीच्या भूमिपूजन सोहळ्याचे सस्नेह निमंत्रण. बुधवार, २३ डिसेंबर २०२६." />
-  <meta name="theme-color" content="#2a1408" />
+  <meta name="theme-color" content="#2f050b" />
   <meta property="og:title" content="भूमिपूजन सोहळा · केअरिंग हँड्स" />
   <meta property="og:description" content="२०० मुलींसाठी शाळा व वसतिगृह · बुधवार, २३ डिसेंबर २०२६ · कलाश्रम प्रकल्प, आंबी" />
   <meta property="og:image" content="/assets/og.jpg" />
@@ -14,138 +14,53 @@
   <link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Tiro+Devanagari+Marathi:ital@0;1&family=Mukta:wght@400;600&display=swap" rel="stylesheet" />
 </head>
 <body>
-  <!-- 3D stage -->
-  <canvas id="gl" aria-hidden="true"></canvas>
-  <div id="glow" aria-hidden="true"></div>
-  <div id="vignette" aria-hidden="true"></div>
-
-  <!-- Entry: kalash forms from light -->
-  <section id="intro" aria-label="प्रवेश">
-    <canvas id="kalash" aria-hidden="true"></canvas>
-    <div class="intro-text">
-      <p class="mantra">॥ श्री गणेशाय नमः ॥</p>
-      <img class="logo" src="/assets/logo-white.png" alt="केअरिंग हँड्स" width="180" height="79" />
-      <p class="invites">सस्नेह निमंत्रण</p>
-      <div class="load" role="status" aria-live="polite"><span id="pct">0</span>%</div>
-      <button id="enter" class="enter" disabled>
-        <span>निमंत्रण उघडा</span>
-      </button>
-    </div>
-  </section>
-
-  <!-- The invitation card: lands in the doorway, then opens like a gatefold -->
-  <div id="gate" aria-hidden="true">
-    <div class="dim"></div>
-    <div class="card" id="card">
-      <div class="inner">
+  <canvas id="sparks" aria-hidden="true"></canvas>
+  <main id="stage">
+    <div id="card" class="card" data-state="closed">
+      <!-- page 2: the whole invitation on one page -->
+      <article class="page" id="page">
         <img class="toran" src="/assets/toran.webp" alt="" />
-        <div class="frame"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div>
-        <div class="in">
-          <p class="ln mantra2">॥ श्री गणेशाय नमः ॥</p>
-          <img class="ln logo2" src="/assets/logo.webp" alt="केअरिंग हँड्स" />
-          <h2 class="ln">सस्नेह निमंत्रण</h2>
-          <p class="ln head">नवी सुरुवात. नवी आशा. उज्ज्वल भविष्य!</p>
-          <p class="ln body">अत्यंत आनंदाने आणि मनःपूर्वक कृतज्ञतेने, <b>केअरिंग हँड्स परिवार</b> आपणास <b>२०० वंचित मुलींसाठी</b> प्रस्तावित शाळा इमारत व वसतिगृहाच्या शुभ <b>भूमिपूजन सोहळ्यास</b> सस्नेह आमंत्रित करीत आहे.</p>
-          <img class="ln dv" src="/assets/divider.webp" alt="" />
-          <p class="ln hands">हा मंगल सोहळा खालील मान्यवरांच्या शुभहस्ते संपन्न होत आहे, हे आमचे भाग्य —</p>
-          <div class="ln vip">
-            <div><b>मा. श्री. गिरीशजी मालपाणी</b><span>सुप्रसिद्ध उद्योजक</span></div>
-            <i aria-hidden="true">✦</i>
-            <div><b>मा. सौ. रजनीताई परांजपे</b><span>ज्येष्ठ सामाजिक कार्यकर्त्या</span></div>
+        <div class="scroll" id="scroll">
+          <div class="in">
+            <p class="ln mantra2">॥ श्री गणेशाय नमः ॥</p>
+            <img class="ln logo2" src="/assets/logo.webp" alt="केअरिंग हँड्स" />
+            <h2 class="ln">सस्नेह निमंत्रण</h2>
+            <p class="ln head">नवी सुरुवात. नवी आशा. उज्ज्वल भविष्य!</p>
+            <p class="ln body">अत्यंत आनंदाने आणि मनःपूर्वक कृतज्ञतेने, <b>केअरिंग हँड्स परिवार</b> आपणास <b>२०० वंचित मुलींसाठी</b> प्रस्तावित शाळा इमारत व वसतिगृहाच्या शुभ <b>भूमिपूजन सोहळ्यास</b> सस्नेह आमंत्रित करीत आहे.</p>
+            <img class="ln dv" src="/assets/divider.webp" alt="" />
+            <p class="ln hands">हा मंगल सोहळा खालील मान्यवरांच्या शुभहस्ते संपन्न होत आहे, हे आमचे भाग्य —</p>
+            <div class="ln vip">
+              <div><b>मा. श्री. गिरीशजी मालपाणी</b><span>सुप्रसिद्ध उद्योजक</span></div>
+              <i aria-hidden="true">✦</i>
+              <div><b>मा. सौ. रजनीताई परांजपे</b><span>ज्येष्ठ सामाजिक कार्यकर्त्या</span></div>
+            </div>
+            <div class="ln when">
+              <p class="d">बुधवार, २३ डिसेंबर २०२६</p>
+              <p class="t">दुपारी २:३० ते ४:३०</p>
+              <p class="v"><em>स्थळ</em>कलाश्रम प्रकल्प, आंबी गाव, तळेगाव दाभाडे,<br />ता. मावळ, जि. पुणे.</p>
+            </div>
+            <p class="ln body">आपली सन्माननीय उपस्थिती, आशीर्वाद आणि प्रोत्साहन यामुळे हा प्रसंग अधिक संस्मरणीय व अर्थपूर्ण होईल. हा विशेष टप्पा आपल्यासोबत साजरा करण्यास आम्ही मनापासून उत्सुक आहोत.</p>
+            <p class="ln hands">आपले स्नेहांकित,</p>
+            <ul class="ln names">
+              <li>अंबादास चव्हाण</li><li>दीपाली व मनोज कामतकर</li><li>शैलेंद्र मसालेकर</li><li>मानसी गायकवाड</li><li>अरविंद तळकर</li>
+            </ul>
+            <p class="ln family">आणि संपूर्ण केअरिंग हँड्स परिवार</p>
+            <img class="ln dv" src="/assets/divider.webp" alt="" />
+            <p class="ln closing">चला, एकत्र येऊन केवळ एका इमारतीचाच नव्हे,<br />तर <b>२०० स्वप्नांचा</b> आणि हजारो शक्यतांचा पाया रचूया.</p>
+            <div class="ln btns">
+              <a class="btn" id="map" target="_blank" rel="noopener">📍 दिशा पाहा</a>
+              <a class="btn ghost" href="https://www.caringhands.org.in" target="_blank" rel="noopener">www.caringhands.org.in</a>
+            </div>
           </div>
         </div>
-      </div>
+        <div class="frame"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div>
+      </article>
+      <!-- page 1: the cover, two doors that open -->
       <div class="flap l"><div class="face"></div><div class="back"></div></div>
       <div class="flap r"><div class="face"></div><div class="back"></div></div>
+      <button id="open" class="open" disabled><span>निमंत्रण उघडा</span></button>
     </div>
-    <p class="caption" id="cap3">खाली सरकवा · संपूर्ण निमंत्रण</p>
-  </div>
-
-  <!-- Section 1 text over the 3D scene -->
-  <main id="scroller">
-    <section id="s1" aria-label="कलाश्रम">
-      <div class="hero" id="hero">
-        <p class="org">केअरिंग हँड्स परिवार आयोजित</p>
-        <h1>भूमिपूजन <span>सोहळा</span></h1>
-        <p class="sub">२०० मुलींसाठी शाळा व वसतिगृह</p>
-        <p class="date">बुधवार · २३ डिसेंबर २०२६</p>
-      </div>
-      <div class="cue" id="cue">पुढे सरकवा<i></i></div>
-      <p class="caption" id="cap1">कलाश्रम — जिथे स्वप्नांना घर मिळतं</p>
-      <p class="caption" id="cap2">आता या दारातून एका नव्या भविष्याकडे…</p>
-    </section>
-    <section id="details" aria-label="निमंत्रण तपशील">
-      <!-- Scene 1 · date, time, venue -->
-      <section class="scene" id="muhurt">
-        <div class="stage">
-          <div class="mandala" aria-hidden="true"></div>
-          <canvas class="spark" aria-hidden="true"></canvas>
-          <img class="fl toranT" src="/assets/toran.webp" alt="" />
-          <img class="fl kalashL" src="/assets/kalash.webp" alt="" />
-          <img class="fl diyaR" src="/assets/diya.webp" alt="" />
-          <div class="tilt">
-            <div class="card3d" id="m3d">
-              <div class="frame"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div>
-              <div class="layer z1">
-                <p class="kicker">शुभ मुहूर्त</p>
-                <div class="dateblock"><span class="day">बुधवार</span><b class="dd">२३</b><span class="my">डिसेंबर २०२६</span></div>
-                <p class="time">दुपारी २:३० ते ४:३०</p>
-              </div>
-              <img class="layer dv2" src="/assets/divider.webp" alt="" />
-              <div class="layer z2">
-                <p class="kicker">स्थळ</p>
-                <p class="addr">कलाश्रम प्रकल्प, आंबी गाव, तळेगाव दाभाडे,<br />ता. मावळ, जि. पुणे.</p>
-              </div>
-              <div class="layer z3 count" id="count" aria-live="off">
-                <div><b data-k="d">०</b><span>दिवस</span></div>
-                <div><b data-k="h">०</b><span>तास</span></div>
-                <div><b data-k="m">०</b><span>मिनिटे</span></div>
-                <div><b data-k="s">०</b><span>सेकंद</span></div>
-              </div>
-              <div class="layer z3 btns">
-                <a class="btn" id="gcal" target="_blank" rel="noopener">कॅलेंडरमध्ये जोडा</a>
-                <a class="btn ghost" id="map" target="_blank" rel="noopener">नकाशा पाहा</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Scene 2 · warm regards, hosts, closing line -->
-      <section class="scene" id="closing">
-        <div class="stage">
-          <div class="bg"><img class="bgA" src="/assets/campus.webp" alt="" /><img class="bgB" src="/assets/girls.webp" alt="" /></div>
-          <span class="tag tagA">प्रस्तावित इमारत · संकल्पचित्र</span>
-          <span class="tag tagB">प्रातिनिधिक छायाचित्र</span>
-          <canvas class="spark" aria-hidden="true"></canvas>
-          <div class="petals" aria-hidden="true"></div>
-          <div class="tilt">
-            <div class="card3d dark" id="c3d">
-              <div class="frame"><i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i></div>
-              <p class="layer z1 msg">आपली सन्माननीय उपस्थिती, आशीर्वाद आणि प्रोत्साहन यामुळे हा प्रसंग अधिक संस्मरणीय व अर्थपूर्ण होईल. हा विशेष टप्पा आपल्यासोबत साजरा करण्यास आम्ही मनापासून उत्सुक आहोत.</p>
-              <p class="layer z2 kicker">आपले स्नेहांकित,</p>
-              <ul class="layer z2 names">
-                <li>अंबादास चव्हाण</li><li>दीपाली व मनोज कामतकर</li><li>शैलेंद्र मसालेकर</li><li>मानसी गायकवाड</li><li>अरविंद तळकर</li>
-              </ul>
-              <p class="layer z3 family">आणि संपूर्ण केअरिंग हँड्स परिवार</p>
-              <div class="layer z3 contacts" id="contacts" hidden></div>
-            </div>
-          </div>
-          <div class="finale">
-            <img class="diya" src="/assets/diya.webp" alt="प्रज्वलित दीप" />
-            <p class="closing-line">चला, एकत्र येऊन केवळ एका इमारतीचाच नव्हे,<br />तर <b class="shine">२०० स्वप्नांचा</b> आणि हजारो शक्यतांचा पाया रचूया.</p>
-            <img class="logo-end" src="/assets/logo.webp" alt="केअरिंग हँड्स" />
-            <a class="site" href="https://www.caringhands.org.in" target="_blank" rel="noopener">www.caringhands.org.in</a>
-          </div>
-        </div>
-      </section>
-    </section>
   </main>
-
-  <button id="sound" class="sound" aria-label="संगीत चालू/बंद" hidden>
-    <span></span><span></span><span></span>
-  </button>
-
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>
